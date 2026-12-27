@@ -71,6 +71,21 @@ and Ubuntu):
 make
 ```
 
+### For 64-bit ARM Linux
+
+Ubuntu's own ARM cross-compiler works (tested on Ubuntu 24.04):
+
+```sh
+sudo apt install make gcc-aarch64-linux-gnu lv2-dev
+make clean
+make CC=aarch64-linux-gnu-gcc
+```
+
+This replaces any PC build in `ab_switch.lv2/`. Copy that directory to `~/.lv2/`
+on the ARM computer. Built on Ubuntu 24.04, the plugin needs glibc 2.17 or newer
+there. It has not been tried on a LoopPad; `build-mod.sh` is still the way to
+build for that.
+
 ## License
 
 Copyright (C) 2026 Robert Amstadt
