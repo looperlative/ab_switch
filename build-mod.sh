@@ -99,6 +99,8 @@ install -m 644 "${HERE}/ab_switch.ttl"  "${BUNDLE}/ab_switch.ttl"
 install -m 644 "${HERE}/modgui.ttl"   "${BUNDLE}/modgui.ttl"
 cp -r "${HERE}/modgui" "${BUNDLE}/modgui"
 chmod -R a+rX "${BUNDLE}/modgui"
+# The GPL asks for its text to go along with the program.
+install -m 644 "${HERE}/LICENSE" "${BUNDLE}/LICENSE"
 chmod 644 "${BUNDLE}/${SO_NAME}"
 
 # --- gate ------------------------------------------------------------------
