@@ -1,0 +1,26 @@
+# Copyright (C) 2026 Robert Amstadt
+# SPDX-License-Identifier: GPL-3.0-only
+
+@prefix modgui: <http://moddevices.com/ns/modgui#> .
+@prefix lv2:    <http://lv2plug.in/ns/lv2core#> .
+
+# lv2:index in a modgui:port block is a position in THIS list, 0-based, not the
+# lv2:index in ab_switch.ttl. select is DSP index 1 and gui index 0. The enabled
+# port is not listed: it is the bypass switch, and mod-ui hides it anyway.
+
+<http://looperlative.com/plugins/ab_switch>
+    modgui:gui [
+        modgui:resourcesDirectory <modgui> ;
+        modgui:iconTemplate <modgui/icon-ab-switch.html> ;
+        modgui:stylesheet <modgui/stylesheet-ab-switch.css> ;
+        modgui:screenshot <modgui/screenshot-ab-switch.png> ;
+        modgui:thumbnail <modgui/thumbnail-ab-switch.png> ;
+        modgui:brand "Looperlative" ;
+        modgui:label "Stereo A/B" ;
+
+        modgui:port [
+            lv2:index 0 ;
+            lv2:symbol "select" ;
+            lv2:name "Output" ;
+        ] ;
+    ] .

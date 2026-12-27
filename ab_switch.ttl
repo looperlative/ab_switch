@@ -1,0 +1,92 @@
+# Copyright (C) 2026 Robert Amstadt
+# SPDX-License-Identifier: GPL-3.0-only
+
+@prefix doap:   <http://usefulinc.com/ns/doap#> .
+@prefix foaf:   <http://xmlns.com/foaf/0.1/> .
+@prefix lv2:    <http://lv2plug.in/ns/lv2core#> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix mod:    <http://moddevices.com/ns/mod#> .
+
+# THE ENABLED PORT IS NOT OPTIONAL HERE. Without it mod-host does the bypass
+# itself (effects.c, process_one_effect) by copying input i to output i and the
+# LAST input to every output left over: A would get the signal and both sides of
+# B would get the right channel, switched with a click. With it, mod-host
+# leaves bypass to the plugin, which sends the input to A and silences B.
+
+<http://looperlative.com/plugins/ab_switch>
+    a lv2:Plugin, lv2:UtilityPlugin ;
+    lv2:project [
+        a doap:Project ;
+        doap:name "Looperlative Stereo A/B LV2 Plugin" ;
+        doap:maintainer [
+            a foaf:Organization ;
+            foaf:name "Looperlative Audio Products" ;
+            foaf:homepage <http://looperlative.com/> ;
+        ] ;
+    ] ;
+
+    doap:name "Looperlative Stereo A/B" ;
+    doap:license <http://spdx.org/licenses/GPL-3.0-only> ;
+    rdfs:comment "Sends a stereo input to one of two stereo outputs, A or B. The output that is not selected is silent. Switching is a smooth 20 ms crossfade, so neither output clicks, and it adds no latency. The selected output is an exact copy of the input. When bypassed, the input goes to A." ;
+
+    # No allocation, locking or I/O in run().
+    lv2:optionalFeature lv2:hardRTCapable ;
+
+    mod:brand "Looperlative" ;
+    mod:label "Stereo A/B" ;
+
+    lv2:port [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 0 ;
+        lv2:symbol "enabled" ;
+        lv2:name "Enabled" ;
+        lv2:designation lv2:enabled ;
+        lv2:default 1.0 ;
+        lv2:minimum 0.0 ;
+        lv2:maximum 1.0 ;
+        lv2:portProperty lv2:toggled ;
+        rdfs:comment "Driven by the bypass switch. While off, the input goes to A and B is silent, whatever Output is set to." ;
+    ], [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 1 ;
+        lv2:symbol "select" ;
+        lv2:name "Output" ;
+        lv2:default 0.0 ;
+        lv2:minimum 0.0 ;
+        lv2:maximum 1.0 ;
+        lv2:portProperty lv2:toggled ;
+        lv2:scalePoint [ rdfs:label "A" ; rdf:value 0.0 ] ,
+                       [ rdfs:label "B" ; rdf:value 1.0 ] ;
+        rdfs:comment "Which output gets the signal: off is A, on is B. The other one is silent. Assign it to a footswitch or a MIDI controller to switch while playing." ;
+    ], [
+        a lv2:InputPort, lv2:AudioPort ;
+        lv2:index 2 ;
+        lv2:symbol "in_l" ;
+        lv2:name "Input Left" ;
+    ], [
+        a lv2:InputPort, lv2:AudioPort ;
+        lv2:index 3 ;
+        lv2:symbol "in_r" ;
+        lv2:name "Input Right" ;
+    ], [
+        a lv2:OutputPort, lv2:AudioPort ;
+        lv2:index 4 ;
+        lv2:symbol "out_a_l" ;
+        lv2:name "Output A Left" ;
+    ], [
+        a lv2:OutputPort, lv2:AudioPort ;
+        lv2:index 5 ;
+        lv2:symbol "out_a_r" ;
+        lv2:name "Output A Right" ;
+    ], [
+        a lv2:OutputPort, lv2:AudioPort ;
+        lv2:index 6 ;
+        lv2:symbol "out_b_l" ;
+        lv2:name "Output B Left" ;
+    ], [
+        a lv2:OutputPort, lv2:AudioPort ;
+        lv2:index 7 ;
+        lv2:symbol "out_b_r" ;
+        lv2:name "Output B Right" ;
+    ] .
