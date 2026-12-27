@@ -28,6 +28,8 @@
 
     doap:name "Looperlative Stereo A/B" ;
     doap:license <http://spdx.org/licenses/GPL-3.0-only> ;
+    lv2:minorVersion 2 ;
+    lv2:microVersion 0 ;
     rdfs:comment "Sends a stereo input to one of two stereo outputs, A or B. The output that is not selected is silent. Switching is a smooth 20 ms crossfade, so neither output clicks, and it adds no latency. The selected output is an exact copy of the input. When bypassed, the input goes to A." ;
 
     # No allocation, locking or I/O in run().
